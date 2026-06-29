@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100005
+
+void reverseString(char str[])
+{
+    int n = strlen(str);
+
+    for(int i = 0; i < n/2; i++)
+    {
+        char temp = str[i];
+        str[i] = str[n-i-1];
+        str[n-i-1] = temp;
+    }
+}
+
+int checkDirection(char route[], char start[], char end[])
+{
+    char *first = strstr(route, start);
+
+    if(first == NULL)
+        return 0;
+
+    first += strlen(start);
+
+    char *second = strstr(first, end);
+
+    if(second == NULL)
+        return 0;
+
+    return 1;
+}
+
+int main()
+{
+    char route[MAX];
+    char before[MAX];
+    char after[MAX];
+
+    printf("Enter complete route colors: ");
+    scanf("%s", route);
+
+    printf("Enter colors seen before sleeping: ");
+    scanf("%s", before);
+
+    printf("Enter colors seen after waking: ");
+    scanf("%s", after);
+
+    int forward = checkDirection(route, before, after);
+
+    char reversed[MAX];
+    strcpy(reversed, route);
+    reverseString(reversed);
+
+    int backward = checkDirection(reversed, before, after);
+
+    if(forward && backward)
+        printf("\nboth\n");
+    else if(forward)
+        printf("\nforward\n");
+    else if(backward)
+        printf("\nbackward\n");
+    else
+        printf("\nfantasy\n");
+
+    return 0;
+}S
